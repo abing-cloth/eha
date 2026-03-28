@@ -1,0 +1,25 @@
+version: '3.8'
+
+# Development Override
+# Use with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+#
+# This file exposes service ports for development and testing purposes.
+# In production, only the frontend (nginx) should be exposed on port 3000.
+
+services:
+  # Expose PostgreSQL for database tools (pgAdmin, TablePlus, etc.)
+  postgres:
+    ports:
+      - "5432:5432"
+
+  # Expose Backend API for direct testing
+  backend:
+    ports:
+      - "5002:5000"
+    environment:
+      NODE_ENV: development
+
+  # Expose ML Service for direct testing
+  ml-service:
+    ports:
+      - "5003:5003"
