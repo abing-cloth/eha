@@ -590,6 +590,14 @@ class API {
   static async generateNotifications() {
     return this.request('/notifications/generate', { method: 'POST' })
   }
+
+  // AI Chat
+  static async sendAiChat(messages) {
+    return this.request('/ai-chat', {
+      method: 'POST',
+      body: JSON.stringify({ messages }),
+    })
+  }
 }
 
 export default API;

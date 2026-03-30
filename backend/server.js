@@ -27,6 +27,7 @@ import { dirname, join } from 'node:path';
 import { authenticate, authorize } from './middleware/auth.js';
 import { initTelegramBot } from './telegram.js';
 import apiKeysRouter from './routes/apiKeys.js';
+import aiChatRouter from './routes/aiChat.js';
 import externalRouter from './routes/external.js';
 import aiccCompatRouter from './routes/aicc-compat.js';
 import { startAICCPush } from './aicc-push.js';
@@ -100,6 +101,7 @@ app.use('/api/notifications', authenticate, notificationsRouter);
 app.use('/api/reports', authenticate, reportsRouter);
 app.use('/api/expenses', authenticate, expensesRouter);
 app.use('/api/periods', authenticate, periodsRouter);
+app.use('/api/ai-chat', authenticate, aiChatRouter);
 
 // API key management (owner only)
 app.use('/api/api-keys', authenticate, authorize('owner'), apiKeysRouter);

@@ -9,6 +9,7 @@ import {
 } from 'recharts'
 import API from '../api'
 import { formatCurrency } from '../utils/formatting'
+import AiChat from './AiChat'
 
 const STRATEGY_ICONS = {
   growth: { icon: TrendingUp, color: 'var(--green)', bg: 'var(--green-dim)' },
@@ -80,6 +81,12 @@ export default function AnalyticsPage() {
           <RefreshCw size={16} className={refreshing ? 'spinning' : ''} />
           {refreshing ? 'Menganalisis...' : 'Refresh Analisis'}
         </button>
+      </div>
+
+      {/* AI Chat Assistant */}
+      <div className="analytics-section">
+        <SectionHeader icon={<Brain size={20} />} title="AI Chat Assistant" subtitle="Tanya jawab dengan Claude AI tentang data inventori Anda" />
+        <AiChat />
       </div>
 
       {/* AI Strategy Summary */}
